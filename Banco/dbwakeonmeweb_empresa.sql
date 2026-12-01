@@ -1,0 +1,58 @@
+-- MySQL dump 10.13  Distrib 8.0.46, for Win64 (x86_64)
+--
+-- Host: localhost    Database: dbwakeonmeweb
+-- ------------------------------------------------------
+-- Server version	8.0.46
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `empresa`
+--
+
+DROP TABLE IF EXISTS `empresa`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `empresa` (
+  `ID_Empresa` int NOT NULL AUTO_INCREMENT,
+  `AgrupadorID` int DEFAULT NULL,
+  `RazaoSocial` varchar(150) NOT NULL,
+  `NomeFantasia` varchar(150) DEFAULT NULL,
+  `DataCriacao` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `CNPJ` varchar(20) DEFAULT NULL,
+  `Status` enum('Ativo','Inativo') NOT NULL DEFAULT 'Ativo',
+  PRIMARY KEY (`ID_Empresa`),
+  KEY `FK_empresa_Agrupadores` (`AgrupadorID`),
+  CONSTRAINT `FK_empresa_Agrupadores` FOREIGN KEY (`AgrupadorID`) REFERENCES `agrupador` (`ID_Agrupador`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `empresa`
+--
+
+LOCK TABLES `empresa` WRITE;
+/*!40000 ALTER TABLE `empresa` DISABLE KEYS */;
+INSERT INTO `empresa` VALUES (4,1,'CIA FERRASA DE EMPREENDIMENTOS TURISTICOS','HOT BEACH PARQUE','2026-04-06 12:14:52','19.046.302/0002-00','Ativo'),(6,1,'CONDOMINIO HOTBEACH RESORT OLÍMPIA','HOT BEACH RESORT','2026-04-09 17:31:55','32.390.231/0001-45','Ativo'),(7,1,'FIBRA OLIMPIA ADMINISTRACAO E PARTICIPACOES LTDA','GRUPO FERRASA','2026-04-17 12:34:34','14.095.553/0001-80','Ativo'),(8,2,'Puteiro.com','Casa das Primas','2026-10-24 23:32:20','19.046.302/0002-11','Ativo');
+/*!40000 ALTER TABLE `empresa` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-10-25 19:33:56

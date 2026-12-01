@@ -1,0 +1,31 @@
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+*.log
+# Node.js
+node_modules/
+dist/
+build/
+
+# Visual Studio e .NET
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# Python
+.venv/
+.pytest_cache/
+.mypy_cache/
+
+# Variáveis de ambiente
+.env.*
+!.env.example
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
